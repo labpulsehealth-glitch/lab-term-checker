@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-Border Lab Terminology Checker (MVP)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Cross-Border Lab Terminology Checker</h1>
+      <p class="subtitle">
+        Spot high-risk unit conversions, specimen mix-ups, and translation traps across English, Chinese, and Japanese lab snippets.
+      </p>
+      <p class="disclaimer">
+        Research &amp; QA prototype only — not for clinical diagnosis or patient-care decisions.
+      </p>
+    </header>
+
+    <section class="card">
+      <label for="inputText" class="label">Paste a lab notice or protocol excerpt</label>
+      <textarea
+        id="inputText"
+        rows="6"
+        placeholder="Example: Patient had Fasting Blood Glucose, Hemoglobin, and 血清肌酐 checked..."
+      ></textarea>
+
+      <div class="actions">
+        <button id="checkBtn" type="button" class="btn primary">Check Terms</button>
+        <button id="sampleBtn" type="button" class="btn secondary">Load Sample Notice</button>
+        <button id="clearBtn" type="button" class="btn ghost">Clear</button>
+        <button id="exportBtn" type="button" class="btn secondary" disabled>Export CSV</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="results-header">
+        <h2>Matches &amp; Risk Flags</h2>
+        <span id="matchCount" class="badge neutral">0 matches</span>
+      </div>
+      <div id="results" class="results">
+        <p class="empty-state">Click <strong>Load Sample Notice</strong> or paste text above, then click <strong>Check Terms</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
